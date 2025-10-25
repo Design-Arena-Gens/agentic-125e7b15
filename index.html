@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rotating Hexagon Physics — p5.js</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="control-panel" aria-label="Simulation Controls">
+        <h1>Hexagon Physics</h1>
+        <div class="controls">
+          <div class="control-group">
+            <label for="numSpheres">Number of Spheres</label>
+            <div class="control-row">
+              <input id="numSpheres" type="range" min="1" max="200" step="1" value="60" aria-describedby="numSpheresVal" />
+              <output id="numSpheresVal" for="numSpheres">60</output>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="sphereSize">Sphere Size (px)</label>
+            <div class="control-row">
+              <input id="sphereSize" type="range" min="1" max="30" step="1" value="6" aria-describedby="sphereSizeVal" />
+              <output id="sphereSizeVal" for="sphereSize">6</output>
+            </div>
+          </div>
+
+          <div class="control-group inline-switch">
+            <label for="variableMass">Variable Sphere Mass</label>
+            <label class="switch">
+              <input id="variableMass" type="checkbox" />
+              <span class="slider" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label for="wallRestitution">Wall Bounciness</label>
+            <div class="control-row">
+              <input id="wallRestitution" type="range" min="0" max="1" step="0.01" value="0.9" aria-describedby="wallRestitutionVal" />
+              <output id="wallRestitutionVal" for="wallRestitution">0.90</output>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="sphereRestitution">Sphere Bounciness</label>
+            <div class="control-row">
+              <input id="sphereRestitution" type="range" min="0" max="1" step="0.01" value="0.95" aria-describedby="sphereRestitutionVal" />
+              <output id="sphereRestitutionVal" for="sphereRestitution">0.95</output>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="gravity">Gravity</label>
+            <div class="control-row">
+              <input id="gravity" type="range" min="0" max="10" step="0.1" value="1.0" aria-describedby="gravityVal" />
+              <output id="gravityVal" for="gravity">1.0</output>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="friction">Friction</label>
+            <div class="control-row">
+              <input id="friction" type="range" min="0" max="1" step="0.01" value="0.04" aria-describedby="frictionVal" />
+              <output id="frictionVal" for="friction">0.04</output>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="airResistance">Air Resistance</label>
+            <div class="control-row">
+              <input id="airResistance" type="range" min="0" max="1" step="0.01" value="0.01" aria-describedby="airResistanceVal" />
+              <output id="airResistanceVal" for="airResistance">0.01</output>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="rotationSpeed">Hexagon Rotation Speed (rad/s)</label>
+            <div class="control-row">
+              <input id="rotationSpeed" type="range" min="-5" max="5" step="0.01" value="1.0" aria-describedby="rotationSpeedVal" />
+              <output id="rotationSpeedVal" for="rotationSpeed">1.00</output>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="initVel">Sphere Initial Velocity Multiplier</label>
+            <div class="control-row">
+              <input id="initVel" type="range" min="0" max="5" step="0.1" value="1.5" aria-describedby="initVelVal" />
+              <output id="initVelVal" for="initVel">1.5</output>
+            </div>
+          </div>
+
+          <div class="control-group inline-switch">
+            <label for="enableTrails">Enable Trails</label>
+            <label class="switch">
+              <input id="enableTrails" type="checkbox" />
+              <span class="slider" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label for="borderThickness">Hexagon Border Thickness (px)</label>
+            <div class="control-row">
+              <input id="borderThickness" type="range" min="1" max="10" step="1" value="3" aria-describedby="borderThicknessVal" />
+              <output id="borderThicknessVal" for="borderThickness">3</output>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="bgColor">Background Color</label>
+            <input id="bgColor" type="color" value="#0b0c0e" />
+          </div>
+
+          <div class="button-row">
+            <button id="startPause" aria-pressed="false">Start</button>
+            <button id="reset">Reset</button>
+          </div>
+
+          <div id="stats" aria-live="polite" aria-atomic="true">
+            <span id="fps">FPS: —</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span id="count">Spheres: —</span>
+          </div>
+        </div>
+      </aside>
+
+      <main id="canvas-container" role="application" aria-label="Physics Simulation Canvas"></main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+    <script src="./sketch.js"></script>
+  </body>
+</html>
